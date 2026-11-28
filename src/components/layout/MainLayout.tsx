@@ -2,7 +2,6 @@ import { ReactNode } from 'react';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
 import { SEO } from '@/components/SEO';
-import { cn } from '@/lib/utils';
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -17,13 +16,15 @@ export function MainLayout({ children, title, subtitle }: MainLayoutProps) {
         title={`${title} | نظام اعتماد المستندات`}
         description={subtitle || 'نظام متكامل لإدارة ومراجعة واعتماد المستندات والفواتير وعروض الأسعار مع التكامل مع دفترة.'}
       />
-      <Sidebar />
-      <main className={cn("mr-64 min-h-screen transition-all duration-300")}>
-        <Header title={title} subtitle={subtitle} />
-        <div className="p-6">
+      <Header />
+      <div className="flex min-h-screen" dir="rtl">
+        <Sidebar />
+        <main className="min-w-0 flex-1 p-6">
+          <h1 className="text-2xl font-bold">{title}</h1>
+          {subtitle && <p className="mb-4 text-muted-foreground">{subtitle}</p>}
           {children}
-        </div>
-      </main>
+        </main>
+      </div>
     </div>
   );
 }
